@@ -5,8 +5,8 @@ the frames pixel-exact, /viewer/save gives per-frame Save buttons, all.zip bundl
 the set. Pages are kept ES5 so old Safari (iPhone 5s) works: no arrow functions,
 no const/let (fetch and Promise are used; iOS 12 Safari has both).
 
-The copyrighted organic frame is dropped from the frame list by one flag
-(PUBLIC), which is on for the public site.
+The copyrighted organic frame is left out of the cut, the frame lists and the
+zip by one flag (PUBLIC), which is on for the public site.
 """
 import io
 import json
@@ -22,14 +22,13 @@ sys.path.insert(0, os.path.join(ROOT, "target", "generators"))
 os.chdir(ROOT)
 import cut  # noqa: E402
 
-CACHE = os.path.join(ROOT, "web", "cuts", "web")
-LOCK = threading.Lock()
-
 FRAME_ORDER = ["tone", "flat", "split", "organic", "spectrum", "skin", "edges", "points"]
-# SHORTCUT: PUBLIC only filters the frame lists and the zip; cut.build still
-# generates the organic frame into CACHE. Fuller fix: build the public cut
-# without organic.
 PUBLIC = True  # public site at lensica.floralovercast.com: organic excluded
+
+# Public cuts get their own cache dir: older cuts under cuts/web include the
+# organic frame, and viewer_cut serves any file in the cache dir.
+CACHE = os.path.join(ROOT, "web", "cuts", "public" if PUBLIC else "web")
+LOCK = threading.Lock()
 
 
 def order():
@@ -48,7 +47,7 @@ def ensure(label):
     with LOCK:
         if not os.path.exists(os.path.join(outdir, "manifest.json")):
             os.makedirs(CACHE, exist_ok=True)
-            cut.build(w, h, CACHE, label)
+            cut.build(w, h, CACHE, label, organic=not PUBLIC)
     return outdir
 
 

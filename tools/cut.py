@@ -44,34 +44,33 @@ def sha256(path):
     return h.hexdigest()
 
 
-def build(w, h, out_parent, label):
-    """Generate the full frame set for one resolution. Returns manifest path."""
-    Image.MAX_IMAGE_PIXELS = None
-    m = Image.open(os.path.join(os.path.dirname(__file__), "..", MASTER))
-    if w > m.width or h > m.height:
-        raise ValueError(f"display {w}x{h} exceeds master square {m.size}")
+def build(w, h, out_parent, label, organic=True):
+    """Generate the frame set for one resolution. Returns manifest path.
+    organic=False leaves out the master-square frame (the public set excludes it)."""
+    master = os.path.join(os.path.dirname(__file__), "..", MASTER)
     outdir = os.path.join(out_parent, label)
     os.makedirs(outdir, exist_ok=True)
+    files = {}
+    manifest = {"target_version": "v1", "display": label, "resolution": [w, h]}
+    if organic:
+        Image.MAX_IMAGE_PIXELS = None
+        m = Image.open(master)
+        if w > m.width or h > m.height:
+            raise ValueError(f"display {w}x{h} exceeds master square {m.size}")
+        x0, y0 = (m.width - w) // 2, (m.height - h) // 2
+        path = os.path.join(outdir, f"organic-{w}x{h}-v1.png")
+        generate.add_fiducials(m.crop((x0, y0, x0 + w, y0 + h)), "organic").save(path)
+        print(f"{path} (master center-crop at {x0},{y0})")
+        files[os.path.basename(path)] = sha256(path)
+        manifest["master_sha256"] = sha256(master)
+        manifest["master_crop_origin_xy"] = [x0, y0]
 
-    x0, y0 = (m.width - w) // 2, (m.height - h) // 2
-    organic = os.path.join(outdir, f"organic-{w}x{h}-v1.png")
-    generate.add_fiducials(m.crop((x0, y0, x0 + w, y0 + h)), "organic").save(organic)
-    print(f"{organic} (master center-crop at {x0},{y0})")
-
-    files = {os.path.basename(organic): sha256(organic)}
     for name, fn in generate.FRAMES.items():
         path = generate.save(generate.add_fiducials(fn(w, h), name), outdir, name, w, h)
         files[os.path.basename(path)] = sha256(path)
 
-    manifest = {
-        "target_version": "v1",
-        "display": label,
-        "resolution": [w, h],
-        "master_sha256": sha256(os.path.join(os.path.dirname(__file__), "..", MASTER)),
-        "master_crop_origin_xy": [x0, y0],
-        "files": files,
-        "display_rule": "render 1:1 native pixels, fullscreen, no OS scaling, dark room",
-    }
+    manifest["files"] = files
+    manifest["display_rule"] = "render 1:1 native pixels, fullscreen, no OS scaling, dark room"
     mp = os.path.join(outdir, "manifest.json")
     with open(mp, "w") as f:
         json.dump(manifest, f, indent=2)
