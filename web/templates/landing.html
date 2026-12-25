@@ -106,7 +106,8 @@
   // anim is the auto-sweep timer declared below; var hoisting makes it visible here
   handle.addEventListener('focus',function(){clearInterval(anim);});
   handle.addEventListener('keydown',function(e){
-    var cur=parseFloat(ba.style.getPropertyValue('--split'))||50;
+    var cur=parseFloat(ba.style.getPropertyValue('--split'));
+    if(isNaN(cur))cur=50;  // unset before the first move; 0 is a real position
     var step=e.shiftKey?10:4;
     if(e.key==='ArrowLeft'){setPct(cur-step);}
     else if(e.key==='ArrowRight'){setPct(cur+step);}
