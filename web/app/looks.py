@@ -25,7 +25,6 @@ sys.path.insert(0, os.path.join(ROOT, "extract"))
 import rignames  # noqa: E402  (canonical device display names)
 
 CACHE = os.path.join(ROOT, "web", "cuts", "looks")
-STIMULUS = (1640, 2360)
 
 # Looks learned from the sample sessions. a_model = EXIF Model of the source rig.
 LOOKS = [

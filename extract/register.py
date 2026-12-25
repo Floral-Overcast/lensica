@@ -71,7 +71,6 @@ def anchors(warped, w, h):
     out = {}
     for k, pts in geo.items():
         x, y = pts[0]
-        pad = warped[y - q : y + s + q, x - q : x + s + q].reshape(-1, warped.shape[2] if warped.ndim == 3 else 1)
         marker = warped[y : y + s, x : x + s].reshape(-1, warped.shape[2] if warped.ndim == 3 else 1)
         ring_mask = np.ones((s + 2 * q, s + 2 * q), bool)
         ring_mask[q : q + s, q : q + s] = False

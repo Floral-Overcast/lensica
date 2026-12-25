@@ -109,7 +109,6 @@ def apply_lut(lut, img):
     i0 = np.floor(x).astype(int)
     i1 = np.minimum(i0 + 1, n - 1)
     f = (x - i0)[..., None]
-    out = np.zeros_like(img)
     r0, g0, b0 = i0[..., 0], i0[..., 1], i0[..., 2]
     r1, g1, b1 = i1[..., 0], i1[..., 1], i1[..., 2]
     fr, fg, fb = f[..., 0, :], f[..., 1, :], f[..., 2, :]

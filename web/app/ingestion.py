@@ -26,7 +26,6 @@ RAW_EXT = {"dng", "arw"}
 RAW_FILETYPES = {"DNG", "ARW", "TIFF", "TIF"}
 SIZE_CAP = 80 * 1024 * 1024  # 80 MB / file
 
-SIZES = ["1640x2360", "1206x2622", "1320x2868", "3024x1964", "2560x1600", "640x1136"]
 DEFAULT_SIZE = "1640x2360"
 
 _SAFE = re.compile(r"[^A-Za-z0-9._-]")
