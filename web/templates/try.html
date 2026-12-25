@@ -85,12 +85,13 @@
         var b=document.getElementById('badge');
         // profiled is true only when the EXIF Model matches this look's source rig
         // (a_model in web/app/looks.py), not any camera in the library.
-        if(j.profiled){
-          b.innerHTML='<span class="badge ok">true mapping · learned from '+j.model+'</span>';
-        }else{
-          b.innerHTML='<span class="badge warn">approximate · this look is learned from '+j.source+
-            ', your photo ('+j.model+') is treated as neutral sRGB</span>';
-        }
+        // j.model comes from the upload's EXIF, so build the badge as text, not HTML
+        var sp=document.createElement('span');
+        sp.className='badge '+(j.profiled?'ok':'warn');
+        sp.textContent=j.profiled?('true mapping · learned from '+j.model):
+          ('approximate · this look is learned from '+j.source+
+           ', your photo ('+j.model+') is treated as neutral sRGB');
+        b.textContent='';b.appendChild(sp);
         document.getElementById('result').hidden=false;
       }).catch(function(e){go.disabled=false;status.textContent='error: '+e;});
   });
