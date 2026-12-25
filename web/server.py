@@ -305,6 +305,11 @@ async def api_ingest(sid: str, size: str = ingestion.DEFAULT_SIZE):
 async def api_try(look: str, photo: UploadFile):
     data = await photo.read()
     name = ingestion.safe_name(photo.filename)
+    # apply_look decodes with OpenCV only, which reads a raw file's embedded
+    # thumbnail at best
+    if name.lower().rsplit(".", 1)[-1] in ingestion.RAW_EXT:
+        return JSONResponse({"error": "raw files can't be previewed here, export a "
+                             "JPEG or TIFF and upload that"}, status_code=400)
     ok, reason = ingestion.validate(name, data)
     if not ok:
         return JSONResponse({"error": reason}, status_code=400)
