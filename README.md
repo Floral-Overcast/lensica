@@ -63,7 +63,7 @@ python3 target/generators/generate.py all --res 2560x1600 --out cuts/demo
 python3 tools/serve.py            # target viewer for the display device
 python3 extract/selftest.py       # pipeline smoke test, must print PASS
 python3 analysis/run_session.py --help
-cd web && python3 -m uvicorn web.server:app  # the site, locally
+python3 -m uvicorn web.server:app   # the site, locally (from the repo root)
 ```
 
 ## License
