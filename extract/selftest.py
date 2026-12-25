@@ -3,8 +3,8 @@
 
 Renders the tone frame, simulates a capture (perspective tilt, per-channel
 gains, gamma, vignette, blur, sensor noise), then runs registration + tone
-extraction and checks the recovered gray-step curve matches the injected
-transform at the frame center.
+extraction and checks each recovered gray step (16-235) matches the injected
+transform at that patch's position, vignette included.
 
 Run from repo root: python3 extract/selftest.py
 """

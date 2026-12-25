@@ -6,8 +6,9 @@ the matrix, then apply it to an uploaded sRGB photo.
 
 Source-camera rule (project decision): read EXIF Model. If the upload came from
 the look's profiled source rig, it is a true A->B mapping; otherwise we still
-preview it but badge it "approximate — source camera not profiled". Uploaded
-photos are session-only and deleted right after processing.
+preview it but badge it "approximate, source camera not profiled". Either way
+the same A -> B matrix is applied; only the badge differs. Uploaded photos are
+decoded in memory and never written to disk.
 """
 import io
 import os

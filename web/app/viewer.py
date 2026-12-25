@@ -1,12 +1,12 @@
-"""Target viewer — ported from tools/serve.py into the web app.
+"""Target viewer for the web app (the same pages as tools/serve.py).
 
 Runs ON THE DISPLAY DEVICE: /viewer detects native res, /viewer/view tap-cycles
 the frames pixel-exact, /viewer/save gives per-frame Save buttons, all.zip bundles
-the set. Pages are kept ES5-dumb so old Safari (iPhone 5s) works: no fetch(),
-no arrow functions, no const/let.
+the set. Pages are kept ES5 so old Safari (iPhone 5s) works: no arrow functions,
+no const/let (fetch and Promise are used; iOS 12 Safari has both).
 
-The frame list is structured so dropping the copyrighted organic frame for any
-public-facing set is ONE flag (PUBLIC). LAN-only today, so organic is included.
+The copyrighted organic frame is dropped from the frame list by one flag
+(PUBLIC), which is on for the public site.
 """
 import io
 import json
@@ -26,7 +26,10 @@ CACHE = os.path.join(ROOT, "web", "cuts", "web")
 LOCK = threading.Lock()
 
 FRAME_ORDER = ["tone", "flat", "split", "organic", "spectrum", "skin", "edges", "points"]
-PUBLIC = True  # site is public at lensica.floralovercast.com since 2026-09-25 (organic excluded)
+# SHORTCUT: PUBLIC only filters the frame lists and the zip; cut.build still
+# generates the organic frame into CACHE. Fuller fix: build the public cut
+# without organic.
+PUBLIC = True  # public site at lensica.floralovercast.com: organic excluded
 
 
 def order():

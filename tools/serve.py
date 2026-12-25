@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""LAN viewer: open http://10.2.1.5:8097 ON THE DISPLAY DEVICE itself.
+"""LAN viewer: open http://<host>:PORT ON THE DISPLAY DEVICE itself.
 
 The landing page detects the device's native resolution (screen px x
 devicePixelRatio), the viewer lazily generates that exact cut server-side
-(cached under cuts/web/), and shows the 7 frames pixel-exact; tap to cycle.
+(cached under cuts/web/), and shows all 8 frames (organic included, LAN only)
+pixel-exact; tap to cycle.
 On iPhone/iPad, Add to Home Screen and launch from the icon for true
 fullscreen (Safari's bars break the 1:1 check otherwise).
 """

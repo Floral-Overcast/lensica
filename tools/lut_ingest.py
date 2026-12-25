@@ -46,6 +46,8 @@ MANIFEST = os.path.join(LUT_DIR, "manifest.json")
 
 # Fixed reference photo for previews + validation. A real photo (not a
 # spectrum frame), so the validation delta reflects held-out behaviour.
+# SHORTCUT: same path as web/app/benchy.py SRC, copied by hand; fuller fix is
+# one shared constant.
 REF_PHOTO = "/srv/lensica/benchy-v45.jpg"
 PREVIEW_PX = 760      # long edge of the rendered preview jpegs
 VALID_PX = 520        # smaller copy used only for the numeric validation
@@ -147,8 +149,8 @@ def render_previews(lut_id, grid):
 
 def validate_against_model(grid, model_fn):
     """Apply the cube (trilinear) vs the model directly on a held-out real
-    photo. Returns a fit_error note string with max/mean delta in 0-255 units,
-    or None if the reference photo is missing."""
+    photo. Returns (max, mean) delta in 0-255 units, or None if the reference
+    photo is missing."""
     if not os.path.exists(REF_PHOTO):
         return None
     img = _load_rgb(REF_PHOTO, VALID_PX)

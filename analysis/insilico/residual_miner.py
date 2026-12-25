@@ -12,7 +12,7 @@ A high concentration ratio on some axis = "there is structure here the
 documented decomposition doesn't capture" - the pointer for what to model
 or measure next. Vintage-glass signatures are expected to surface as hue
 concentration (transmission tint) and radius x channel coupling (dispersion
--> lateral CA). Overnight mode sweeps every rig pair in a session set.
+-> lateral CA). One A -> B pair per run.
 
 usage: residual_miner.py --a-dir <processed> --a-match SG-image
                          --b-dir <processed> --b-match "iPhone 5s"

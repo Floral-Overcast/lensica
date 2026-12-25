@@ -32,8 +32,9 @@ def extract(img):
     h, w = img.shape[:2]
     band = h // 8
     # fiducial pads occupy the frame corners; sample each ramp band's central
-    # 40% of rows and skip x inside the pad width (same formula as
-    # generate.fiducial_geometry)
+    # 40% of rows and skip x inside the pad width.
+    # SHORTCUT: s/pad copy generate.fiducial_geometry's formula; fuller fix is
+    # to call fiducial_geometry(w, h) so the two can't drift.
     s = max(80, min(w, h) // 14)
     pad = s + 2 * (s // 4)
     ramps = {}

@@ -3,7 +3,7 @@
 Target v1 master square. 6144 covers every Apple display dimension (max width =
 Pro Display XDR 6016). Search on an 8x-reduced copy, verify finalists full-res.
 
-Run from the repo root on cloud (~4GB free RAM, ~5 min).
+Run from the repo root on the pipeline host (~4GB free RAM, ~5 min).
 """
 import hashlib
 import json

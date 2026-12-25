@@ -1,9 +1,9 @@
-/* Lensica web MVP — one brand, two themes.
+/* Lensica web MVP: one brand, two themes.
  * flora-glass = dark (default), op-glass = light. Toggle sets data-theme on <html>.
  * Tokens + glass material distilled from web/reference/pioneer-styles-glass-source.css
  * ([data-theme=flora-glass] / [data-theme=op-glass]) and ~/design/families/{flora,op}.
  * Law: WCAG contrast; on dark, text de-emphasized by hue not by darkening;
- *   NO backdrop-blur on tall scrolling text columns (phone perf — see the mobile block).
+ *   NO backdrop-blur on tall scrolling text columns (phone perf; see the mobile block).
  * Scale: one knob. html font-size sets the base; all sizes/spacing are rem off it,
  *   so "everything 20% smaller" is the single html{font-size} below, not 200 edits. */
 
@@ -354,7 +354,7 @@ table.data td, table.data th { border: 1px solid var(--hairline); padding: .12re
 /* ---------- phone perf law ----------
  * Backdrop-blur on many stacked, scrolling panels tanks mobile scroll.
  * On small screens drop the blur and fall back to a near-opaque translucent
- * panel — the colour still reads as glass, the blobs still tint it, no repaint cost. */
+ * panel: the colour still reads as glass, the blobs still tint it, no repaint cost. */
 @media (max-width: 700px) {
   .card, .btn, .tile, .verdict, .drop, .field select, .field input,
   .shell-header, .shell-footer, .theme-toggle {
@@ -369,8 +369,8 @@ table.data td, table.data th { border: 1px solid var(--hairline); padding: .12re
 
 /* ---------- phone: keep the nav on one line, keep the try preview roomy ----------
  * The nav is a single non-wrapping flex row; at ~360px the brand + links + toggle
- * are wider than the viewport, which is what pushed the whole page past the screen
- * edge. Tighten the gap and type, drop the toggle's word (icon stays), and it fits. */
+ * are wider than the viewport and push the whole page past the screen edge.
+ * Tighten the gap and type, drop the toggle's word (icon stays), and it fits. */
 @media (max-width: 480px) {
   .wrap { padding: 0 1rem; }
   .nav { gap: .55rem; height: 3rem; }

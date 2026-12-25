@@ -98,6 +98,8 @@ def _build():
     looks = [{"slug": "original", "name": "Original (CC0)"}]
     _save(os.path.join(CACHE, "original.jpg"), src_rgb)
     for rig in RIGS:
+        # SHORTCUT: any failure (e.g. captures at another stimulus size) drops
+        # the rig from the switcher silently; fuller fix is to log the error.
         try:
             out = _render(rig, src_rgb, stim_i)
         except Exception:

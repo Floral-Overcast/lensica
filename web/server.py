@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lensica web MVP — one app, LAN-only (Milestone 1).
+"""Lensica web MVP: one app, served publicly at lensica.floralovercast.com.
 
 Serves the landing, test wizard (+QR), target viewer (ES5), session upload +
 ingestion, profile pages, library, and try-a-look. Binds 0.0.0.0:8080.

@@ -33,6 +33,8 @@ MARGIN = 220  # skip fiducial corners
 
 
 def find(d, frame, match):
+    # camera-JPEG class only (the glob also catches run_session's jpeg-preview);
+    # raw captures are never matched
     out = []
     for p in sorted(glob.glob(os.path.join(d, f"{frame}-jpeg-*.reg.png"))):
         mp = p[:-8] + ".meta.json"

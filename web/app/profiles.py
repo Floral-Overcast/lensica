@@ -1,7 +1,7 @@
 """Profile data + themed charts for the web MVP.
 
 Reuses analysis/report.py's extraction functions as a module (MTF, vignette,
-glare, PSF, tone). The SVG-chart approach is lifted from report.py but re-themed
+glare, PSF); tone curves are read from the .tone.json files here. The SVG-chart approach is lifted from report.py but re-themed
 so grid/axis/tick colors come from CSS variables (works in both light + dark);
 series keep their data colors, which are chosen to read on either theme.
 
@@ -23,7 +23,8 @@ sys.path.insert(0, os.path.join(ROOT, "extract"))
 import report  # noqa: E402  (reuse extraction: collect/radial_profile/glare/mtf_fields/psf_thumbs)
 import rignames  # noqa: E402  (canonical device display names; single source of truth)
 
-# Where profiled sessions live. Real captures at stimulus 1640x2360 (per BRIEF).
+# Where profiled sessions live. All were captured against a 1640x2360 stimulus
+# (STIMULUS); a session shot at another size would extract wrongly here.
 PROFILE_DIRS = [
     "/srv/lensica/A7cii2/processed",
     "/srv/lensica/new sets/processed",
@@ -34,7 +35,8 @@ PROFILE_DIRS = [
 ]
 STIMULUS = (1640, 2360)
 
-# series palettes (validated; readable on both themes) — from report.py
+# series palettes (validated; readable on both themes). SLOTS matches report.py;
+# CH green and the ORDINAL corner color differ from report.py's.
 SLOTS = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181"]
 CH = {"r": "#e66767", "g": "#2fae5a", "b": "#3987e5"}
 ORDINAL = ["#6da7ec", "#2a78d6", "#8a5cd6"]  # center / mid / corner
@@ -49,9 +51,11 @@ def existing_dirs():
 # Keyed by the canonical rignames display name via its slug, so the card visual
 # tracks whatever name the UI shows. Filenames are abbreviated by hand, so the
 # map is explicit rather than a blind slugify(name)+".jpg". No entry (e.g. the
-# Samsung S25U) just falls back to the placeholder card look.
+# Samsung S25U) falls back to a matching upload-session device photo, then to
+# the placeholder card look.
 RIGS_DIR = os.path.join(ROOT, "web", "static", "rigs")
-# Where wizard device-photo sessions land (mirrors ingestion.UPLOAD_ROOT).
+# Where wizard device-photo sessions land.
+# SHORTCUT: copies ingestion.UPLOAD_ROOT by hand; fuller fix is to import it.
 UPLOAD_ROOT = "/srv/lensica/lensica-uploads"
 
 CURATED_RIG_PHOTOS = {
@@ -111,7 +115,8 @@ def list_profiles():
     if not dirs:
         return []
     rows = report.collect(dirs)
-    # report.collect keys 'group' off LensModel; we need Model too, re-read meta
+    # report.collect's 'group' is the friendly rig name; profiles group on the
+    # raw EXIF (Model, LensModel) pair instead, which profile_id hashes
     groups = {}
     for r in rows:
         meta = r["meta"]

@@ -116,6 +116,8 @@ def psf_thumbs(path, W, H):
     if im is None:
         return []
     L = f255(im)
+    # SHORTCUT: 160px offset / 320px pitch copy generate.points' dot grid by
+    # hand; fuller fix is for generate to export the grid constants.
     gx = [160 + 320 * k for k in range((W - 160) // 320 + 1)]
     gy = [160 + 320 * k for k in range((H - 160) // 320 + 1)]
 

@@ -4,8 +4,10 @@
 Auto-identifies each shot's frame from its ArUco ids (id // 4 = frame id),
 registers it into stimulus space, writes .reg.png + .anchors.json into
 <folder>/processed/, and runs the frame-specific extraction that exists so
-far (tone curves, split-frame veiling glare, Laplacian sharpness for all).
-DNG = raw class (rawpy, linear, half-size), JPG = jpeg class.
+far (tone curves, split-frame veiling glare, points-frame ambient check,
+Laplacian sharpness for all). DNG/ARW = raw class (rawpy, linear, half-size),
+JPG/PNG/TIFF = jpeg class; a DNG whose raw stream won't decode falls back to
+its embedded JPEG as class jpeg-preview.
 
 usage: run_session.py <folder> [--size 640x1136]
 """
@@ -48,10 +50,10 @@ def load(path):
             pass
         # Samsung's camera app sometimes corrupts the DNG raw stream in-camera
         # (LibRaw: "data corrupted at ..."). dnglab "decodes" those to plausible
-        # garbage, so don't try — salvage the embedded full-res camera JPEG,
-        # which Samsung writes separately and survives intact (jpeg class)
-        # Samsung stores the full-res JPEG under the DNG's PreviewImage tag
-        # (JpgFromRaw is empty on these files) — 8160x4592, decodes clean.
+        # garbage, so don't try; salvage the embedded full-res camera JPEG,
+        # which Samsung writes separately and survives intact. Samsung stores
+        # it under the DNG's PreviewImage tag (JpgFromRaw is empty on these
+        # files): 8160x4592, decodes clean.
         for tag in ("-PreviewImage", "-JpgFromRaw"):
             out = subprocess.run(["exiftool", "-b", tag, path], capture_output=True)
             if len(out.stdout) > 10000:

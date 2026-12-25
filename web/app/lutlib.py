@@ -7,6 +7,8 @@ We only read here; nothing is generated on request.
 import json
 import os
 
+# SHORTCUT: copies tools/lut_ingest.py LUT_DIR by hand; fuller fix is one
+# shared constant.
 LUT_DIR = "/srv/lensica/luts"
 MANIFEST = os.path.join(LUT_DIR, "manifest.json")
 
