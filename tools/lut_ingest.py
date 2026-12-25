@@ -186,6 +186,10 @@ def ingest(grid, meta, model_fn=None):
     """grid: (N,N,N,3). meta: id/name/license/provenance/description/rig.
     Renders previews, validates against model_fn if given, writes the cube and
     the manifest entry. Returns the entry."""
+    # previews need the reference photo; check before writing so a failed run
+    # leaves no orphan .cube without a manifest entry
+    if not os.path.exists(REF_PHOTO):
+        raise FileNotFoundError(f"reference photo {REF_PHOTO} missing, nothing written")
     os.makedirs(LUT_DIR, exist_ok=True)
     lut_id = meta["id"]
     size = grid.shape[0]
