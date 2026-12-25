@@ -390,7 +390,7 @@ table.data td, table.data th { border: 1px solid var(--hairline); padding: .12re
 .lut-name { font-weight: 600; font-size: 1.05rem; }
 .lut-head .kv { display: flex; gap: .4rem; flex-wrap: wrap; }
 a.badge { text-decoration: none; }
-.lut-rig { font-family: var(--font-mono); font-size: .82rem; color: var(--body);
+.lut-rig { font-family: var(--mono); font-size: .82rem; color: var(--body);
   margin-top: .35rem; }
 .lut-strip { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem;
   margin: .9rem 0 .2rem; }
@@ -402,4 +402,4 @@ a.badge { text-decoration: none; }
 .lut-fit { font-size: .8rem; margin: .7rem 0 0; }
 .lut-foot { display: flex; align-items: center; justify-content: space-between;
   gap: .75rem; flex-wrap: wrap; margin-top: auto; padding-top: 1rem; }
-.lut-size { font-family: var(--font-mono); font-size: .78rem; }
+.lut-size { font-family: var(--mono); font-size: .78rem; }
