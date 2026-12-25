@@ -146,9 +146,14 @@ _KLASS = re.compile(r"\b(raw|jpeg-preview|jpeg)\b")
 def parse_line(line):
     """Turn one run_session stdout line into a verdict dict, or None."""
     line = line.rstrip("\n")
-    if not line.strip() or line.startswith("DONE"):
+    if not line.strip():
         return None
     name = line.split()[0]
+    # Per-shot lines start with the capture's file name. Everything else
+    # (take-selection "  select ..." lines, DONE, tracebacks on the merged
+    # stderr) is not a verdict.
+    if line[0].isspace() or name.lower().rsplit(".", 1)[-1] not in ALLOWED:
+        return None
     if "load failed" in line or "unreadable" in line:
         return {"name": name, "frame": "?", "markers": 0, "ok": False,
                 "note": line.split("  ", 1)[-1].strip(),
