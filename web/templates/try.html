@@ -5,7 +5,7 @@
 <h1>Try a look</h1>
 <p class="note">Upload one of your own photos and preview a measured rig's colour rendering
   on it. Your photo is processed in memory and discarded, nothing is stored. If your
-  photo came from the camera the look was learned from, it's a true A&rarr;B mapping;
+  photo came from the camera the look maps from, it's a true A&rarr;B mapping;
   otherwise it's an approximate preview.</p>
 
 {% if not looks %}
@@ -88,9 +88,10 @@
         // j.model comes from the upload's EXIF, so build the badge as text, not HTML
         var sp=document.createElement('span');
         sp.className='badge '+(j.profiled?'ok':'warn');
-        sp.textContent=j.profiled?('true mapping · learned from '+j.model):
-          ('approximate · this look is learned from '+j.source+
-           ', your photo ('+j.model+') is treated as neutral sRGB');
+        sp.textContent=j.profiled?('true mapping · your photo is from '+j.source+
+           ', the camera this look maps from'):
+          ('approximate · this look maps '+j.source+' photos, your photo ('+j.model+
+           ') is treated as neutral sRGB');
         b.textContent='';b.appendChild(sp);
         document.getElementById('result').hidden=false;
       }).catch(function(e){go.disabled=false;status.textContent='error: '+e;});
