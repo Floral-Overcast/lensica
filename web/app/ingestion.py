@@ -167,7 +167,8 @@ def parse_line(line):
     km = _KLASS.search(line)
     klass = km.group(1) if km else "?"
     note = line[m.end():].strip()
-    ok = n >= 3 and frame not in ("---", "?")
+    # run_session flags points shots with a bright background and rejects them in take selection
+    ok = n >= 3 and frame not in ("---", "?") and "AMBIENT-SUSPECT" not in note
     hint = _hint(frame, n, note, ok)
     return {"name": name, "frame": frame if frame != "---" else "unidentified",
             "klass": klass, "markers": n, "ok": ok, "note": note, "hint": hint}
@@ -180,6 +181,10 @@ def _hint(frame, n, note, ok):
     if n < 3:
         return ("Only %d/4 markers. Move back a touch so every corner marker is "
                 "inside the frame with margin." % n)
+    if "AMBIENT-SUSPECT" in note:
+        return ("Background too bright on the points frame, so stray room light is "
+                "in the shot. Turn the lights off, cover anything reflecting the "
+                "screen, and reshoot.")
     if frame == "points":
         # sharpness lives in note as sharp=NNN
         sm = re.search(r"sharp=(\d+)", note)
