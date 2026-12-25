@@ -43,7 +43,9 @@ var drop=document.getElementById('drop'),input=document.getElementById('file');
 var go=document.getElementById('go'),picked=document.getElementById('picked');
 var verdicts=document.getElementById('verdicts'),status=document.getElementById('status');
 var size=document.getElementById('size');
-if(SESSION){picked.textContent='Rig photo attached, these files join that session.';}
+if(SESSION){picked.textContent={{ 'true' if has_photo else 'false' }}?
+  'Rig photo attached, these files join that session.':
+  'These files join your wizard session.';}
 
 function refreshGo(){go.disabled=!files.length||!size.value;}
 function setFiles(list){

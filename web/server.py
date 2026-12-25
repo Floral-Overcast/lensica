@@ -91,14 +91,17 @@ def upload_page(request: Request, session: str = ""):
     # in the wizard (carried on the session), so they never re-enter raw pixels.
     displays = sorted(viewer.cut.DISPLAYS.items())
     sel = ""
+    has_photo = False
     folder = ingestion.session_folder(session) if session else None
     if folder:
-        dkey = ingestion.read_manifest(folder).get("display")
+        man = ingestion.read_manifest(folder)
+        has_photo = bool(man.get("device_photo"))
+        dkey = man.get("display")
         if dkey in viewer.cut.DISPLAYS:
             w, h = viewer.cut.DISPLAYS[dkey]
             sel = f"{w}x{h}"
     return page(request, "upload.html", displays=displays, sel=sel,
-                frames=viewer.order())
+                frames=viewer.order(), has_photo=has_photo)
 
 
 @app.get("/library", response_class=HTMLResponse)
