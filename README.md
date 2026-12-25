@@ -23,12 +23,14 @@ Live site and library: https://lensica.floralovercast.com
 - Capture splits into two measurement classes, kept separate on purpose:
   RAW (lens plus sensor) and camera JPEG (adds the maker's processing).
   They genuinely disagree, and both are first-class.
-- Targets are versioned and content-addressed (sha256 manifests). Every
-  measurement is tagged with its target version; the site rejects captures of
-  stale or altered targets.
+- Targets are versioned and content-addressed (sha256 manifests), so
+  measurements can be tagged with the target version they were shot from.
+  Ingestion identifies each shot's frame from its markers; it does not check
+  the target version yet.
 - Sessions tolerate real-world shooting: handheld is fine, multiple takes are
-  encouraged, and ingestion keeps the best take per frame and reports what it
-  rejected and why (blur, missing markers, ambient light).
+  encouraged, and ingestion ranks takes by markers found and sharpness, keeps
+  the best take per frame, and reports what it rejected and why (missing
+  markers, ambient light).
 
 Measurements are display-referred by design. That is a ceiling we can live
 with, since everything anyone watches is on a display anyway.
