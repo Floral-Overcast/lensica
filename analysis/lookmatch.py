@@ -103,10 +103,11 @@ def build_lut(pairs):
 
 
 def apply_lut(lut, img):
-    """Trilinear interpolation of the 33^3 LUT over an RGB [0,1] image."""
-    x = np.clip(img, 0, 1) * (N - 1)
+    """Trilinear interpolation of an n^3 LUT (any size) over an RGB [0,1] image."""
+    n = lut.shape[0]
+    x = np.clip(img, 0, 1) * (n - 1)
     i0 = np.floor(x).astype(int)
-    i1 = np.minimum(i0 + 1, N - 1)
+    i1 = np.minimum(i0 + 1, n - 1)
     f = (x - i0)[..., None]
     out = np.zeros_like(img)
     r0, g0, b0 = i0[..., 0], i0[..., 1], i0[..., 2]
