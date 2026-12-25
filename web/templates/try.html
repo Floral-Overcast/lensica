@@ -5,8 +5,8 @@
 <h1>Try a look</h1>
 <p class="note">Upload one of your own photos and preview a measured rig's colour rendering
   on it. Your photo is processed in memory and discarded, nothing is stored. If your
-  photo came from a profiled camera, it's a true A&rarr;B mapping; otherwise it's an
-  approximate preview.</p>
+  photo came from the camera the look was learned from, it's a true A&rarr;B mapping;
+  otherwise it's an approximate preview.</p>
 
 {% if not looks %}
 <div class="card"><p class="note">No looks available. The sample sessions needed to learn
@@ -86,10 +86,10 @@
         // profiled is true only when the EXIF Model matches this look's source rig
         // (a_model in web/app/looks.py), not any camera in the library.
         if(j.profiled){
-          b.innerHTML='<span class="badge ok">true mapping · source '+j.model+' is profiled</span>';
+          b.innerHTML='<span class="badge ok">true mapping · learned from '+j.model+'</span>';
         }else{
-          b.innerHTML='<span class="badge warn">approximate, source camera ('+j.model+
-            ') not profiled; assumed neutral sRGB</span>';
+          b.innerHTML='<span class="badge warn">approximate · this look is learned from '+j.source+
+            ', your photo ('+j.model+') is treated as neutral sRGB</span>';
         }
         document.getElementById('result').hidden=false;
       }).catch(function(e){go.disabled=false;status.textContent='error: '+e;});

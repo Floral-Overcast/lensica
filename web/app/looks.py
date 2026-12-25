@@ -5,9 +5,10 @@ learned from two rigs' spectrum captures of the same stimulus (A -> B). We cache
 the matrix, then apply it to an uploaded sRGB photo.
 
 Source-camera rule (project decision): read EXIF Model. If the upload came from
-the look's profiled source rig, it is a true A->B mapping; otherwise we still
-preview it but badge it "approximate, source camera not profiled". Either way
-the same A -> B matrix is applied; only the badge differs. Uploaded photos are
+the look's source rig (A), it is a true A->B mapping; otherwise we still preview
+it but badge it approximate, since the photo is treated as neutral sRGB. That
+includes other profiled rigs: each look only has a mapping from its own A rig.
+Either way the same A -> B matrix is applied; only the badge differs. Uploaded photos are
 decoded in memory and never written to disk.
 """
 import io
@@ -97,7 +98,7 @@ def _to_png_datauri(img_rgb01):
 
 
 def apply_look(look_id, data):
-    """Return {before, after, profiled, model, lens, look} for an uploaded photo.
+    """Return {before, after, profiled, model, lens, look, source} for an upload.
 
     before/after are JPEG data URIs. Session-only: caller keeps nothing.
     """
@@ -120,4 +121,5 @@ def apply_look(look_id, data):
     # profiled check uses the raw EXIF model above; the badge shows the friendly name
     return {"before": _to_png_datauri(rgb), "after": _to_png_datauri(out),
             "profiled": profiled, "model": rignames.rig_name(model, lens) or "unknown",
-            "lens": lens, "look": look["name"]}
+            "lens": lens, "look": look["name"],
+            "source": rignames.rig_name(look["a_model"])}
