@@ -80,12 +80,12 @@ def get_matrix(look):
 
 def exif_model(data):
     try:
-        r = subprocess.run(["exiftool", "-s3", "-Model", "-LensModel", "-"],
+        # -S prints "Tag: value" and omits absent tags, so parse by tag name
+        r = subprocess.run(["exiftool", "-S", "-Model", "-LensModel", "-"],
                            input=data, capture_output=True, timeout=30)
-        lines = [x.strip() for x in r.stdout.decode("ascii", "ignore").splitlines()]
-        model = lines[0] if lines else ""
-        lens = lines[1] if len(lines) > 1 else ""
-        return model, lens
+        tags = dict(x.split(": ", 1) for x in
+                    r.stdout.decode("ascii", "ignore").splitlines() if ": " in x)
+        return tags.get("Model", "").strip(), tags.get("LensModel", "").strip()
     except Exception:
         return "", ""
 
