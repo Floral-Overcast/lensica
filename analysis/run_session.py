@@ -124,6 +124,7 @@ def main():
             continue
         if img is None:
             skipped.append((name, "unreadable"))
+            print(f"{name}  unreadable", flush=True)
             continue
         corners, ids = detect(img)
         fids = [int(i) // 4 for i in ids if int(i) < len(NAMES) * 4]
