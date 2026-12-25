@@ -114,6 +114,8 @@ def main():
             continue
         t0 = time.time()
         name = os.path.basename(path)
+        if name.startswith("device-photo."):
+            continue  # the web wizard's rig snapshot (web/app/ingestion.py), not a capture
         try:
             img, klass = load(path)
         except Exception as e:
