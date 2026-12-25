@@ -103,6 +103,7 @@
   handle.setAttribute('aria-label','Compare source and look applied');
   handle.setAttribute('aria-valuemin','0');
   handle.setAttribute('aria-valuemax','100');
+  // anim is the auto-sweep timer declared below; var hoisting makes it visible here
   handle.addEventListener('focus',function(){clearInterval(anim);});
   handle.addEventListener('keydown',function(e){
     var cur=parseFloat(ba.style.getPropertyValue('--split'))||50;
@@ -128,7 +129,7 @@
   if(!img) return;
   var name=document.getElementById('benchyName');
   var chips=document.querySelectorAll('.lookswitch .chip');
-  // preload so switching is instant after the first pass
+  // preload every rig's image up front so switching doesn't wait on the network
   chips.forEach(function(c){var p=new Image();p.src='/cuts/benchy/'+c.dataset.slug+'.jpg';});
   chips.forEach(function(c){
     c.addEventListener('click',function(){

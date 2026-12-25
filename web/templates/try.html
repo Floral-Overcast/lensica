@@ -83,6 +83,8 @@
         document.getElementById('after').src=j.after;
         document.getElementById('afterlbl').textContent=j.look;
         var b=document.getElementById('badge');
+        // profiled is true only when the EXIF Model matches this look's source rig
+        // (a_model in web/app/looks.py), not any camera in the library.
         if(j.profiled){
           b.innerHTML='<span class="badge ok">true mapping · source '+j.model+' is profiled</span>';
         }else{

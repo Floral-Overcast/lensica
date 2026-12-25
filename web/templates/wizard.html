@@ -137,6 +137,8 @@
 
 {% block scripts %}
 <script>
+// SHORTCUT: frame ids and order hand-copied from viewer.FRAME_ORDER, including organic,
+// which the public viewer drops. Fuller fix: render the list from viewer.order().
 var SHOTS=[
  {f:'tone',ap:'wide open',fo:'corner marker',n:'sets session exposure'},
  {f:'flat',ap:'wide open',fo:'corner marker',n:'vignetting + display uniformity'},
@@ -176,9 +178,9 @@ var SHOTS=[
       document.getElementById('rig').textContent='· '+b+' + '+l;
     }
   }
-  // ---- session: created as soon as gear + display are entered (step 0),
-  // independent of the optional rig photo, so body/lens/display always reach
-  // the manifest and the upload page can preselect the stimulus resolution.
+  // ---- session: created (or updated) when the user leaves step 0 by Next or a pill,
+  // independent of the optional rig photo, so body/lens/display reach the manifest
+  // and the upload page can preselect the stimulus resolution.
   var session='';
   function syncUpload(){
     document.getElementById('uploadlink').href=
@@ -192,6 +194,8 @@ var SHOTS=[
           '&display='+encodeURIComponent(display)+(session?('&session='+session):'');
     fetch('/api/session'+q,{method:'POST'}).then(function(r){return r.json();})
       .then(function(res){if(res.session){session=res.session;syncUpload();}if(cb)cb();})
+      // SHORTCUT: a failed /api/session is ignored, so the gear never reaches the manifest
+      // and the upload link stays sessionless with no message. Fuller fix: show it and retry.
       .catch(function(){if(cb)cb();});
   }
 

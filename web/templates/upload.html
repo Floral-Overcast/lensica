@@ -36,8 +36,8 @@
 {% block scripts %}
 <script>
 var files=[];
-// session id passed from the wizard's rig-photo step, so the capture files
-// join the same session the device photo was stored in.
+// session id from the wizard (created when the user leaves its gear step), so the
+// capture files join the session holding body/lens/display and any rig photo.
 var SESSION=new URLSearchParams(location.search).get('session')||'';
 var drop=document.getElementById('drop'),input=document.getElementById('file');
 var go=document.getElementById('go'),picked=document.getElementById('picked');
@@ -76,7 +76,9 @@ function row(v){
 var summary=document.getElementById('summary');
 var framelist=document.getElementById('framelist');
 var results=[];
-// The eight frames a complete session needs, in shot-list order.
+// The eight frames in shot-list order. SHORTCUT: hand copy of viewer.FRAME_ORDER, and it
+// keeps organic, which the public viewer drops (viewer.order()). Fuller fix: pass
+// viewer.order() into the template.
 var FRAMES=['tone','flat','split','organic','spectrum','skin','edges','points'];
 var frameState={};  // frame -> 'pass' | 'reshoot'
 
