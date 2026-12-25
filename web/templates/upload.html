@@ -76,10 +76,8 @@ function row(v){
 var summary=document.getElementById('summary');
 var framelist=document.getElementById('framelist');
 var results=[];
-// The eight frames in shot-list order. SHORTCUT: hand copy of viewer.FRAME_ORDER, and it
-// keeps organic, which the public viewer drops (viewer.order()). Fuller fix: pass
-// viewer.order() into the template.
-var FRAMES=['tone','flat','split','organic','spectrum','skin','edges','points'];
+// Frames in shot-list order, from viewer.order() (the frames the viewer shows).
+var FRAMES={{ frames|tojson }};
 var frameState={};  // frame -> 'pass' | 'reshoot'
 
 function initFrames(){
@@ -112,7 +110,7 @@ function renderSummary(){
   var line=pass+' of '+total+' shot'+(total===1?'':'s')+' passed.';
   if(missing.length)line+=' Missing: '+missing.join(', ')+'.';
   if(reshoot.length)line+=' Reshoot: '+reshoot.join(', ')+'.';
-  if(!missing.length&&!reshoot.length)line+=' All eight frames captured.';
+  if(!missing.length&&!reshoot.length)line+=' All '+FRAMES.length+' frames captured.';
   summary.innerHTML='<p class="note" style="margin-bottom:12px">'+line+'</p>'+
     '<a class="btn primary" href="/library">See the library &rarr;</a>';
 }

@@ -137,18 +137,19 @@
 
 {% block scripts %}
 <script>
-// SHORTCUT: frame ids and order hand-copied from viewer.FRAME_ORDER, including organic,
-// which the public viewer drops. Fuller fix: render the list from viewer.order().
-var SHOTS=[
- {f:'tone',ap:'wide open',fo:'corner marker',n:'sets session exposure'},
- {f:'flat',ap:'wide open',fo:'corner marker',n:'vignetting + display uniformity'},
- {f:'split',ap:'wide open',fo:'corner marker',n:'veiling glare: white half spilling into black'},
- {f:'organic',ap:'wide open',fo:'corner marker',n:'the big one'},
- {f:'spectrum',ap:'wide open',fo:'corner marker',n:'colour cube coverage'},
- {f:'skin',ap:'wide open',fo:'corner marker',n:'skin-tone rendering'},
- {f:'edges',ap:'wide open',fo:'corner marker',n:'sharpest focus, no defocus'},
- {f:'points',ap:'wide open',fo:'corner marker',n:'in-focus PSF, use the focus-lock trick'}
-];
+// Frame list and order from viewer.order(), the frames the viewer shows.
+var NOTES={
+ tone:'sets session exposure',
+ flat:'vignetting + display uniformity',
+ split:'veiling glare: white half spilling into black',
+ organic:'the big one',
+ spectrum:'colour cube coverage',
+ skin:'skin-tone rendering',
+ edges:'sharpest focus, no defocus',
+ points:'in-focus PSF, use the focus-lock trick'
+};
+var SHOTS={{ frames|tojson }}.map(function(f){
+  return {f:f,ap:'wide open',fo:'corner marker',n:NOTES[f]||''};});
 (function(){
   var sl=document.getElementById('shotlist');
   SHOTS.forEach(function(s,i){

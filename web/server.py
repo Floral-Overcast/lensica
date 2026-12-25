@@ -82,7 +82,7 @@ def benchy_image(fname: str):
 @app.get("/wizard", response_class=HTMLResponse)
 def wizard(request: Request):
     displays = sorted(viewer.cut.DISPLAYS.items())
-    return page(request, "wizard.html", displays=displays)
+    return page(request, "wizard.html", displays=displays, frames=viewer.order())
 
 
 @app.get("/upload", response_class=HTMLResponse)
@@ -97,7 +97,8 @@ def upload_page(request: Request, session: str = ""):
         if dkey in viewer.cut.DISPLAYS:
             w, h = viewer.cut.DISPLAYS[dkey]
             sel = f"{w}x{h}"
-    return page(request, "upload.html", displays=displays, sel=sel)
+    return page(request, "upload.html", displays=displays, sel=sel,
+                frames=viewer.order())
 
 
 @app.get("/library", response_class=HTMLResponse)
