@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Export a Lensica Target v1 set for one display: a deterministic center-crop of
-the master square at the display's EXACT native pixels, plus every synthetic frame
-rendered at that resolution, plus a manifest with sha256 of each file.
+the master square at the display's EXACT native pixels (only when the private
+master is present), plus every synthetic frame rendered at that resolution, plus
+a manifest with sha256 of each file.
 
 usage: cut.py --display macbook-pro-14 --out cuts/
        cut.py --res 2560x1600 --out cuts/
@@ -46,8 +47,12 @@ def sha256(path):
 
 def build(w, h, out_parent, label, organic=True):
     """Generate the frame set for one resolution. Returns manifest path.
-    organic=False leaves out the master-square frame (the public set excludes it)."""
+    organic=False leaves out the master-square frame (the public set excludes it).
+    The master is gitignored, so a public clone builds the synthetic frames only."""
     master = os.path.join(os.path.dirname(__file__), "..", MASTER)
+    if organic and not os.path.exists(master):
+        print(f"{MASTER} not found, organic frame skipped")
+        organic = False
     outdir = os.path.join(out_parent, label)
     os.makedirs(outdir, exist_ok=True)
     files = {}

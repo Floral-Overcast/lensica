@@ -50,7 +50,8 @@ with, since everything anyone watches is on a display anyway.
 One target frame (a dense organic texture) is not in the public suite yet:
 its source image contains copyrighted material, so it stays internal until a
 procedural replacement with matched statistics ships. The synthetic frames
-are fully reproducible from this repo.
+are fully reproducible from this repo; on a fresh clone `tools/cut.py` and
+`tools/serve.py` produce those seven and skip the organic frame.
 
 ## Run it
 

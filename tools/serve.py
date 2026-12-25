@@ -3,8 +3,8 @@
 
 The landing page detects the device's native resolution (screen px x
 devicePixelRatio), the viewer lazily generates that exact cut server-side
-(cached under cuts/web/), and shows all 8 frames (organic included, LAN only)
-pixel-exact; tap to cycle.
+(cached under cuts/web/), and shows every frame in the cut pixel-exact (organic
+included when the private master is present, LAN only); tap to cycle.
 On iPhone/iPad, Add to Home Screen and launch from the icon for true
 fullscreen (Safari's bars break the 1:1 check otherwise).
 """
@@ -49,7 +49,7 @@ then display them from the Photos app fullscreen (swipe = next frame). Photos sh
 exact-native-res image 1:1, no Safari bars.</li>
 <li>"Show frames" = live viewer; on iPhone/iPad use Share &rarr; Add to Home Screen and
 launch from the icon, or Safari bars break 1:1.</li>
-<li>Zip = all 8 PNGs + manifest, for Mac / AirDrop.</li>
+<li>Zip = every PNG + manifest, for Mac / AirDrop.</li>
 <li>Max brightness, auto-brightness OFF, True Tone / Night Shift OFF, rotation locked, lights out.</li>
 <li>All 4 corner markers must be fully visible, no scroll, no zoom; otherwise not 1:1.</li>
 </ol>
@@ -82,6 +82,7 @@ var order=['tone','flat','split','organic','spectrum','skin','edges','points'];
 fetch('/cut/'+label+'/manifest.json').then(function(r){return r.json();}).then(function(man){
   var files={};Object.keys(man.files).forEach(function(f){
     order.forEach(function(o){if(f.indexOf(o+'-')===0)files[o]=f;});});
+  order=order.filter(function(o){return files[o];});  // organic is absent without the master
   var d=document.getElementById('list');d.innerHTML='';
   order.forEach(function(o,i){
     var im=document.createElement('img');im.src='/cut/'+label+'/'+files[o];
@@ -124,6 +125,7 @@ fetch('/cut/'+label+'/manifest.json').then(function(r){
 }).then(function(man){
   var files={};Object.keys(man.files).forEach(function(f){
     order.forEach(function(o){if(f.indexOf(o+'-')===0)files[o]=f;});});
+  order=order.filter(function(o){return files[o];});  // organic is absent without the master
   var i=0,t;
   function show(){img.src='/cut/'+label+'/'+files[order[i]];
     tag.style.opacity=1;tag.textContent=(i+1)+'/'+order.length+' '+order[i];
