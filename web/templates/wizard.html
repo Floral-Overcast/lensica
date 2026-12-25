@@ -187,17 +187,17 @@ var SHOTS={{ frames|tojson }}.map(function(f){
     document.getElementById('uploadlink').href=
       session?('/upload?session='+session):'/upload';
   }
-  function ensureSession(cb){
+  function ensureSession(){
     var body=document.getElementById('body').value.trim();
     var lens=document.getElementById('lens').value.trim();
     var display=document.getElementById('display').value||'';
     var q='?body='+encodeURIComponent(body)+'&lens='+encodeURIComponent(lens)+
           '&display='+encodeURIComponent(display)+(session?('&session='+session):'');
     fetch('/api/session'+q,{method:'POST'}).then(function(r){return r.json();})
-      .then(function(res){if(res.session){session=res.session;syncUpload();}if(cb)cb();})
+      .then(function(res){if(res.session){session=res.session;syncUpload();}})
       // SHORTCUT: a failed /api/session is ignored, so the gear never reaches the manifest
       // and the upload link stays sessionless with no message. Fuller fix: show it and retry.
-      .catch(function(){if(cb)cb();});
+      .catch(function(){});
   }
 
   document.getElementById('next').onclick=function(){
